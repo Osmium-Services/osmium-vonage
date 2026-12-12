@@ -104,6 +104,7 @@ class VonageSms
      * Vonage wants numbers without the leading +. It answers HTTP 200 even
      * for a refused message, so success is the per-message status "0".
      *
+     * @param \stdClass $config
      * @return string "ok: <message id>" or "error: <reason>"
      */
     public static function deliver(object $config, string $to, string $body): string

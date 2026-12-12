@@ -12,6 +12,7 @@ namespace Osmium\Services\Vonage\Models;
  */
 class VonageConfig
 {
+    /** @var \stdClass|null */
     private static ?object $config = null;
     private static string $configPath = 'app/config/services/vonage.json.php';
 
@@ -19,6 +20,8 @@ class VonageConfig
      * Falls back to defaults (disabled, no credentials) if the config file is
      * missing, so installing this service stays inert until someone visits
      * its settings page and saves credentials.
+     *
+     * @return \stdClass
      */
     public static function get(): object
     {
@@ -85,6 +88,7 @@ class VonageConfig
         return \preg_match(pattern: '/^\+[1-9]\d{6,14}$/', subject: $number) === 1;
     }
 
+    /** @return \stdClass */
     private static function defaults(): object
     {
         return (object) [

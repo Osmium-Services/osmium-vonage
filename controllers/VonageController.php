@@ -141,8 +141,10 @@ class VonageController extends AdminController
         if (!$configExists) $this->ensureConfigDirectoryExists();
 
         $content = $configExists ? \file_get_contents(self::CONFIG_FILE_PATH) : self::DEFAULT_CONFIG;
+        $noJson = $content === false || !\str_contains($content, '{');
+        if ($noJson) $content = self::DEFAULT_CONFIG; // An unreadable or damaged file is replaced by the defaults plus these settings
 
-        $jsonStart = \strpos(haystack: $content, needle: '{');
+        $jsonStart = (int) \strpos(haystack: $content, needle: '{'); // Found: the check above put one there
         $phpHeader = \substr(string: $content, offset: 0, length: $jsonStart);
         $data = \json_decode(\substr(string: $content, offset: $jsonStart), associative: true) ?? [];
 
